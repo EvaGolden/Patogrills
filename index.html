@@ -42,6 +42,84 @@
             padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
         }
 
+        /* ═══════ SPLASH SCREEN ═══════ */
+        body.no-scroll { overflow: hidden; }
+
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            background: radial-gradient(circle at 50% 42%, #ff9142 0%, #f2622e 48%, #c84318 100%);
+            transition: opacity .6s ease, visibility .6s ease;
+        }
+        #splash.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-ring {
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, .55);
+            animation: ringPulse 2s ease-out infinite;
+            pointer-events: none;
+        }
+        .splash-ring.r2 { animation-delay: 1s; }
+        @keyframes ringPulse {
+            0%   { transform: scale(.7); opacity: .8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .splash-logo {
+            width: 170px;
+            max-width: 52vw;
+            height: auto;
+            border-radius: 30px;
+            opacity: 0;
+            transform: scale(.25) rotate(-14deg);
+            animation: logoPop .9s cubic-bezier(.34, 1.56, .64, 1) .18s forwards;
+            filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .35));
+            z-index: 1;
+        }
+        @keyframes logoPop {
+            0%   { opacity: 0; transform: scale(.25) rotate(-14deg); }
+            62%  { opacity: 1; transform: scale(1.14) rotate(4deg); }
+            82%  { transform: scale(.96) rotate(-2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        .splash-word {
+            font-family: var(--BF);
+            font-size: 1.9rem;
+            letter-spacing: 6px;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+            opacity: 0;
+            animation: wordIn .6s ease .75s forwards;
+            z-index: 1;
+        }
+        .splash-sub {
+            font-size: .68rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: rgba(255, 255, 255, .85);
+            margin-top: -10px;
+            opacity: 0;
+            animation: wordIn .6s ease .95s forwards;
+            z-index: 1;
+        }
+        @keyframes wordIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
         /* ═══════ ONBOARDING ═══════ */
         #onboarding {
             position: fixed;
@@ -73,14 +151,8 @@
             animation: sheetUp 0.45s cubic-bezier(0.34, 1.5, 0.64, 1);
         }
         @keyframes sheetUp {
-            from {
-                transform: translateY(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
+            from { transform: translateY(100%); opacity: 0; }
+            to   { transform: translateY(0); opacity: 1; }
         }
         .ob-dots {
             display: flex;
@@ -106,14 +178,8 @@
             display: block;
         }
         @keyframes fadeSlide {
-            from {
-                opacity: 0;
-                transform: translateX(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(18px); }
+            to   { opacity: 1; transform: translateX(0); }
         }
         .ob-icon-wrap {
             width: 68px;
@@ -185,100 +251,114 @@
             background: var(--fire-deep);
         }
 
-        /* ═══════ TOP BAR – GLASS ═══════ */
-        .top-bar {
-            position: sticky;
-            top: 0;
-            z-index: 900;
-            background: rgba(255, 250, 246, 0.72);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border-bottom: 1px solid rgba(242, 98, 46, 0.2);
-        }
-        .top-bar-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: default;
-        }
-        .brand-logo {
-            width: 46px;
-            height: 46px;
-            border-radius: 13px;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-        .brand-logo-fb {
-            width: 46px;
-            height: 46px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, var(--fire), var(--fire-light));
-            display: none;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        .brand-text {
-            line-height: 1;
-        }
-        .brand-name {
-            font-family: var(--BF);
-            font-size: 1.85rem;
-            letter-spacing: 3px;
-            color: var(--black);
-            display: block;
-        }
-        .brand-sub {
-            font-size: .62rem;
-            font-weight: 700;
-            color: var(--fire);
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            display: block;
-            margin-top: 1px;
-        }
-        .cart-pill {
-            background: var(--fire);
-            color: white;
-            border-radius: 40px;
-            padding: 7px 14px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            border: none;
-            font-family: var(--BF);
-            font-size: 1rem;
-            letter-spacing: .5px;
-            transition: transform .15s, background .15s;
-            text-decoration: none;
-        }
-        .cart-pill:active {
-            transform: scale(.95);
-        }
-        .cart-pill .cnt {
-            background: white;
-            color: var(--fire);
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: .72rem;
-            font-weight: 700;
-            font-family: var(--DF);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        /* ═══════ TOP BAR – WHITE GLASS ═══════ */
+.top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(255, 250, 246, 0.72);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(242, 98, 46, 0.2);
+}
+
+.top-bar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+}
+
+.brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.brand-logo-fb {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--fire), var(--fire-light));
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.brand-text {
+    line-height: 1;
+}
+
+.brand-name {
+    font-family: var(--BF);
+    font-size: 1.85rem;
+    letter-spacing: 3px;
+    color: var(--black);
+    display: block;
+}
+
+.brand-sub {
+    font-size: .62rem;
+    font-weight: 700;
+    color: var(--fire);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 1px;
+}
+
+.cart-pill {
+    background: var(--fire);
+    color: white;
+    border-radius: 40px;
+    padding: 7px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    font-family: var(--BF);
+    font-size: 1rem;
+    letter-spacing: .5px;
+    transition: transform .15s, background .15s;
+    text-decoration: none;
+}
+
+.cart-pill:active {
+    transform: scale(.95);
+}
+
+.cart-pill i {
+    font-size: 1rem;
+}
+
+.cart-pill .cnt {
+    background: white;
+    color: var(--fire);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: .72rem;
+    font-weight: 700;
+    font-family: var(--DF);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
         /* ═══════ HERO ═══════ */
         .hero {
@@ -347,7 +427,6 @@
             padding: 16px 12px 20px;
         }
 
-        /* section anchor offsets */
         .section-anchor {
             scroll-margin-top: 80px;
         }
@@ -410,14 +489,10 @@
             gap: 12px;
         }
         @media(min-width:600px) {
-            .menu-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+            .menu-grid { grid-template-columns: repeat(3, 1fr); }
         }
         @media(min-width:800px) {
-            .menu-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
+            .menu-grid { grid-template-columns: repeat(4, 1fr); }
         }
 
         .menu-card {
@@ -628,9 +703,7 @@
             margin-top: 10px;
             padding-top: 12px;
         }
-        .ft {
-            color: var(--fire-light);
-        }
+        .ft { color: var(--fire-light); }
 
         /* ═══════ ORDER FORM SECTION ═══════ */
         .order-section {
@@ -652,9 +725,7 @@
             align-items: center;
             gap: 8px;
         }
-        .form-sec h3 i {
-            color: var(--fire);
-        }
+        .form-sec h3 i { color: var(--fire); }
         label {
             font-size: .78rem;
             font-weight: 600;
@@ -664,9 +735,7 @@
             display: block;
             margin-bottom: 5px;
         }
-        .iw {
-            margin-bottom: 14px;
-        }
+        .iw { margin-bottom: 14px; }
         input,
         textarea {
             width: 100%;
@@ -710,9 +779,7 @@
             display: block;
             margin-bottom: 5px;
         }
-        .ot-opt.sel i {
-            color: var(--fire);
-        }
+        .ot-opt.sel i { color: var(--fire); }
         .ot-opt small {
             display: block;
             font-size: .65rem;
@@ -748,13 +815,9 @@
             border: none;
             transition: background .15s;
         }
-        .wa-btn:hover {
-            background: #1da850;
-        }
+        .wa-btn:hover { background: #1da850; }
 
-        .hf {
-            display: none !important;
-        }
+        .hf { display: none !important; }
 
         /* ═══════ GOOGLE REVIEWS ═══════ */
         .g-review-wrap {
@@ -874,9 +937,7 @@
             background: #0d5bbb;
             transform: scale(0.98);
         }
-        .g-review-btn i {
-            font-size: 1.1rem;
-        }
+        .g-review-btn i { font-size: 1.1rem; }
 
         /* ═══════ SOCIAL & FOOTER ═══════ */
         .social-sec {
@@ -954,15 +1015,9 @@
             font-size: 1.3rem;
             transition: transform .2s;
         }
-        .ni span {
-            line-height: 1;
-        }
-        .ni.active {
-            color: var(--fire);
-        }
-        .ni.active i {
-            transform: scale(1.1);
-        }
+        .ni span { line-height: 1; }
+        .ni.active { color: var(--fire); }
+        .ni.active i { transform: scale(1.1); }
         .ni.active::before {
             content: '';
             position: absolute;
@@ -991,15 +1046,9 @@
             color: white;
             font-size: 1.2rem;
         }
-        .ni.nc.active::before {
-            display: none;
-        }
-        .ni.nc.active .nb {
-            transform: scale(1.05);
-        }
-        .ni.nc.active {
-            color: var(--fire);
-        }
+        .ni.nc.active::before { display: none; }
+        .ni.nc.active .nb { transform: scale(1.05); }
+        .ni.nc.active { color: var(--fire); }
         .n-badge {
             position: absolute;
             top: 4px;
@@ -1043,12 +1092,8 @@
 
         /* ═══════ RESPONSIVE ═══════ */
         @media(max-width:480px) {
-            .hero-content h1 {
-                font-size: 2.6rem;
-            }
-            .brand-name {
-                font-size: 1.5rem;
-            }
+            .hero-content h1 { font-size: 2.6rem; }
+            .brand-name { font-size: 1.5rem; }
             .cart-pill {
                 padding: 5px 10px;
                 font-size: .85rem;
@@ -1058,23 +1103,27 @@
                 height: 18px;
                 font-size: .65rem;
             }
-            .ni {
-                font-size: .65rem;
-            }
-            .ni i {
-                font-size: 1.15rem;
-            }
+            .ni { font-size: .65rem; }
+            .ni i { font-size: 1.15rem; }
             .ni.nc .nb {
                 width: 44px;
                 height: 44px;
             }
-            .ni.nc .nb i {
-                font-size: 1rem;
-            }
+            .ni.nc .nb i { font-size: 1rem; }
         }
     </style>
 </head>
 <body>
+
+    <!-- ═══ SPLASH SCREEN ═══ -->
+    <div id="splash">
+        <div class="splash-ring"></div>
+        <div class="splash-ring r2"></div>
+        <img src="logo2.png" alt="Patogrills" class="splash-logo"
+             onerror="this.style.display='none';document.getElementById('splashWord').style.display='block';">
+        <div class="splash-word" id="splashWord">Patogrills</div>
+        <div class="splash-sub">Fire &amp; Flavor</div>
+    </div>
 
     <!-- ═══ ONBOARDING ═══ -->
     <div id="onboarding">
@@ -1088,7 +1137,7 @@
         </div>
     </div>
 
-    <!-- ═══ TOP BAR ═══ -->
+    <!-- ═══ TOP BAR – ORANGE ═══ -->
     <header class="top-bar">
         <div class="top-bar-inner">
             <div class="brand">
@@ -1100,7 +1149,7 @@
                 </div>
             </div>
             <button class="cart-pill" onclick="document.getElementById('cart-section').scrollIntoView({behavior:'smooth'})">
-                <i class="fas fa-bag-shopping"></i> CART <span class="cnt" id="cartCount">0</span>
+                <i class="fas fa-cart-shopping"></i> CART <span class="cnt" id="cartCount">0</span>
             </button>
         </div>
     </header>
@@ -1130,7 +1179,7 @@
 
         <!-- ─── CART SECTION ─── -->
         <div id="cart-section" class="cart-section section-anchor">
-            <div class="sec-title"><i class="fas fa-bag-shopping" style="color:var(--fire);"></i> Your Cart</div>
+            <div class="sec-title"><i class="fas fa-cart-shopping" style="color:var(--fire);"></i> Your Cart</div>
             <div id="cartContent"></div>
             <div id="cartSummary" class="order-summary" style="display:none;">
                 <div class="sum-row"><span>Subtotal</span><span id="sSub">₦0</span></div>
@@ -1146,7 +1195,7 @@
             <div class="form-sec">
                 <h3><i class="fas fa-user-circle"></i> Personal Info</h3>
                 <div class="iw"><label>Full Name</label><input type="text" id="name" placeholder="Your name"></div>
-                <div class="iw"><label>WhatsApp Number</label><input type="text" id="phone" placeholder="080xxxxxxxx"></div>
+                <div class="iw"><label>Phone Number</label><input type="text" id="phone" placeholder="080xxxxxxxx"></div>
             </div>
 
             <div class="form-sec">
@@ -1167,7 +1216,36 @@
         </div>
 
         <!-- ─── GOOGLE REVIEWS ─── -->
-       <div class="g-review-wrap"><div class="g-review-header"><i class="fab fa-google"></i> Google Reviews</div><div class="rating-score"><div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><span style="font-weight:800;">4.9 ★</span><span class="g-badge">10+ reviews</span></div><div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Iwelumo Rita.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">a year ago</span></div><div class="time-price">Takeaway  |  Dinner  |  ₦4,000–6,000</div><div class="rev-stars">★★★★★</div><div class="rev-text">“The very best grill spot in Delta state. I can recommend 100%”</div><div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div></div><div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Chibuzor Olamilekan.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">8 months ago</span></div><div class="time-price">Delivery  |  Lunch  |  ₦3,000–5,000</div><div class="rev-stars">★★★★★</div><div class="rev-text">“It’s the best stir-fry pasta on that side of town”</div><div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div></div><div class="review-card"><div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Idosi Talent.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">2 weeks ago</span></div><div class="time-price">Takeaway  |  Dinner  |  ₦4,000–6,000</div><div class="rev-stars">★★★★★</div><div class="rev-text">“The boy de try 😊😊<br>Plus na my destiny helper”</div><div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div></div><a class="g-review-btn" href="https://search.google.com/local/writereview?placeid=ChIJN6xYtU_uShARlQHxr2ANz8Q" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> ✍️ Write a review on Google</a><p style="font-size: .7rem; color: var(--text-muted); text-align: center; margin-top: 14px;">⭐ Your feedback fuels our fire — share your experience!</p></div
+        <div class="g-review-wrap">
+            <div class="g-review-header"><i class="fab fa-google"></i> Google Reviews</div>
+            <div class="rating-score">
+                <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                <span style="font-weight:800;">4.9 ★</span>
+                <span class="g-badge">20+ reviews</span>
+            </div>
+            <div class="review-card">
+                <div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Iwelumo Rita.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">a year ago</span></div>
+                <div class="time-price">Takeaway  |  Dinner  |  ₦4,000–6,000</div>
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">“The very best grill spot in Delta state. I can recommend 100%”</div>
+                <div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div>
+            </div>
+            <div class="review-card">
+                <div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Chibuzor Olamilekan.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">8 months ago</span></div>
+                <div class="time-price">Delivery  |  Lunch  |  ₦3,000–5,000</div>
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">“It’s the best stir-fry pasta on that side of town”</div>
+                <div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div>
+            </div>
+            <div class="review-card">
+                <div class="reviewer"><i class="fas fa-user-circle"></i> <strong>Idosi Talent.</strong> <span style="font-size:0.7rem; color:#aaa; margin-left:6px;">2 weeks ago</span></div>
+                <div class="time-price">Takeaway  |  Dinner  |  ₦4,000–6,000</div>
+                <div class="rev-stars">★★★★★</div>
+                <div class="rev-text">“The boy de try 😊😊<br>Plus na my destiny helper”</div>
+                <div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div>
+            </div>
+            <a class="g-review-btn" href="https://search.google.com/local/writereview?placeid=ChIJN6xYtU_uShARlQHxr2ANz8Q" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> ✍️ Write a review on Google</a>
+            <p style="font-size: .7rem; color: var(--text-muted); text-align: center; margin-top: 14px;">⭐ Your feedback fuels our fire — share your experience!</p>
         </div>
 
         <!-- ─── SOCIAL & FOOTER ─── -->
@@ -1187,7 +1265,7 @@
                 <span>Menu</span>
             </button>
             <button class="ni nc" id="nav-cart" data-target="cart" onclick="scrollToSection('cart-section')">
-                <div class="nb"><i class="fas fa-bag-shopping"></i></div>
+                <div class="nb"><i class="fas fa-cart-shopping"></i></div>
                 <span>Cart</span>
                 <div class="n-badge" id="navBadge" style="display:none;">0</div>
             </button>
@@ -1203,6 +1281,26 @@
 
     <!-- ════════════════════════════════════════════════════════════════ -->
     <script>
+        // ─── SPLASH SCREEN ───
+        (function initSplash() {
+            document.body.classList.add('no-scroll');
+            const sp = document.getElementById('splash');
+            if (!sp) return;
+
+            function hideSplash() {
+                sp.classList.add('hide');
+                document.body.classList.remove('no-scroll');
+                setTimeout(() => sp.remove(), 700);
+            }
+
+            if (document.readyState === 'complete') {
+                setTimeout(hideSplash, 2000);
+            } else {
+                window.addEventListener('load', () => setTimeout(hideSplash, 2000));
+                setTimeout(hideSplash, 4500);
+            }
+        })();
+
         // ─── DATA ───
         const ITEMS = [
             { id: 1, name: "Spaghetti", price: 1500, desc: "Classic pasta, rich tomato sauce", cat: "MAINS", img: "Spaghetti.jpg" },
@@ -1259,16 +1357,13 @@
             }
             showOBStep(0);
         }
-        document.getElementById("obNext").onclick = () => { if (obI < 3) { obI++;
-                showOBStep(obI); } else closeOB(); };
+        document.getElementById("obNext").onclick = () => { if (obI < 3) { obI++; showOBStep(obI); } else closeOB(); };
         document.getElementById("obSkip").onclick = closeOB;
 
         // ─── SCROLL NAV ───
         function scrollToSection(id) {
             const el = document.getElementById(id);
-            if (el) {
-                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
             updateActiveNav(id);
         }
 
@@ -1290,8 +1385,7 @@
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        const id = entry.target.id;
-                        updateActiveNav(id);
+                        updateActiveNav(entry.target.id);
                     }
                 });
             }, { rootMargin: '-80px 0px -40% 0px', threshold: 0.1 });
@@ -1319,7 +1413,7 @@
                             <div class="menu-desc">${i.desc}</div>
                             <div class="menu-bottom">
                                 <div class="menu-price">${fmt(i.price)}</div>
-                                <button class="order-btn" onclick="addItem(${i.id})"><i class="fas fa-shopping-cart"></i> ORDER</button>
+                                <button class="order-btn" onclick="addItem(${i.id})"><i class="fas fa-cart-plus"></i> ORDER</button>
                             </div>
                         </div>
                     </div>`;
@@ -1376,8 +1470,7 @@
             const el = document.getElementById("cartContent"),
                 sm = document.getElementById("cartSummary");
             if (!cart.length) {
-                el.innerHTML =
-                    `<div class="cart-empty"><i class="fas fa-bag-shopping"></i><h3>CART IS EMPTY</h3><p>Tap ORDER on any menu item to add.</p></div>`;
+                el.innerHTML = `<div class="cart-empty"><i class="fas fa-cart-shopping"></i><h3>CART IS EMPTY</h3><p>Tap ORDER on any menu item to add.</p></div>`;
                 sm.style.display = "none";
                 return;
             }
@@ -1433,8 +1526,7 @@
         }
 
         document.getElementById("sendLink").addEventListener("click", e => {
-            if (!cart.length) { e.preventDefault();
-                toast("🍽️ Add items first!"); return; }
+            if (!cart.length) { e.preventDefault(); toast("🍽️ Add items first!"); return; }
             if (OT === "Delivery" && !document.getElementById("address").value.trim()) {
                 e.preventDefault();
                 toast("📍 Enter delivery address");
@@ -1453,8 +1545,6 @@
         selOT("Delivery");
         updPreview();
         setupScrollSpy();
-
-        // ─── fix nav badge on load ───
         setTimeout(updBadge, 100);
     </script>
 </body>
