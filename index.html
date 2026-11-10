@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Patogrills | Fire & Flavor – Abraka</title>
+    <meta name="description" content="Flame-grilled chicken, turkey, shawarma & more. Order online in Abraka via WhatsApp. Good food no dey rush.">
+    <meta property="og:title" content="Patogrills | Fire & Flavor – Abraka">
+    <meta property="og:description" content="Flame-grilled perfection. Smoky & bold. Order now via WhatsApp.">
+    <meta property="og:image" content="hero.png">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="logo.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -103,6 +109,7 @@
             opacity: 0;
             animation: wordIn .6s ease .75s forwards;
             z-index: 1;
+            display: none; /* hidden by default; shown only if logo fails */
         }
         .splash-sub {
             font-size: .68rem;
@@ -251,118 +258,119 @@
             background: var(--fire-deep);
         }
 
-        /* ═══════ TOP BAR – WHITE GLASS ═══════ */
-.top-bar {
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    background: rgba(255, 250, 246, 0.72);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-bottom: 1px solid rgba(242, 98, 46, 0.2);
-}
+        /* ═══════ TOP BAR – WARM GLASS ═══════ */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(255, 250, 246, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(242, 98, 46, 0.2);
+        }
 
-.top-bar-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
+        .top-bar-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: default;
-}
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: default;
+        }
 
-.brand-logo {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    object-fit: cover;
-    flex-shrink: 0;
-}
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
 
-.brand-logo-fb {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, var(--fire), var(--fire-light));
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    flex-shrink: 0;
-}
+        .brand-logo-fb {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--fire), var(--fire-light));
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
 
-.brand-text {
-    line-height: 1;
-}
+        .brand-text {
+            line-height: 1;
+        }
 
-.brand-name {
-    font-family: var(--BF);
-    font-size: 1.85rem;
-    letter-spacing: 3px;
-    color: var(--black);
-    display: block;
-}
+        .brand-name {
+            font-family: var(--BF);
+            font-size: 1.85rem;
+            letter-spacing: 3px;
+            color: var(--black);
+            display: block;
+        }
 
-.brand-sub {
-    font-size: .62rem;
-    font-weight: 700;
-    color: var(--fire);
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    display: block;
-    margin-top: 1px;
-}
+        .brand-sub {
+            font-size: .62rem;
+            font-weight: 700;
+            color: var(--fire);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 1px;
+        }
 
-.cart-pill {
-    background: var(--fire);
-    color: white;
-    border-radius: 40px;
-    padding: 7px 14px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    cursor: pointer;
-    border: none;
-    font-family: var(--BF);
-    font-size: 1rem;
-    letter-spacing: .5px;
-    transition: transform .15s, background .15s;
-    text-decoration: none;
-}
+        .cart-pill {
+            background: var(--fire);
+            color: white;
+            border-radius: 40px;
+            padding: 7px 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: none;
+            font-family: var(--BF);
+            font-size: 1rem;
+            letter-spacing: .5px;
+            transition: transform .15s, background .15s;
+            text-decoration: none;
+        }
 
-.cart-pill:active {
-    transform: scale(.95);
-}
+        .cart-pill:active {
+            transform: scale(.95);
+        }
 
-.cart-pill i {
-    font-size: 1rem;
-}
+        .cart-pill i {
+            font-size: 1rem;
+        }
 
-.cart-pill .cnt {
-    background: white;
-    color: var(--fire);
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    font-size: .72rem;
-    font-weight: 700;
-    font-family: var(--DF);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+        .cart-pill .cnt {
+            background: white;
+            color: var(--fire);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: .72rem;
+            font-weight: 700;
+            font-family: var(--DF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
         /* ═══════ HERO ═══════ */
         .hero {
-            margin: 12px 12px 0;
+            margin: 12px auto 0;
+            max-width: 900px;
             border-radius: 28px;
             background: linear-gradient(115deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.25) 100%),
                 url('hero.png') center/cover no-repeat;
@@ -705,6 +713,26 @@
         }
         .ft { color: var(--fire-light); }
 
+        /* ═══════ CLEAR CART ═══════ */
+        .clear-cart-btn {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-muted);
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-family: var(--DF);
+            font-size: .75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .15s;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .clear-cart-btn:hover {
+            border-color: var(--fire);
+            color: var(--fire);
+        }
+
         /* ═══════ ORDER FORM SECTION ═══════ */
         .order-section {
             margin: 16px 0 20px;
@@ -743,7 +771,7 @@
             border: 2px solid var(--border);
             border-radius: 14px;
             padding: 11px 14px;
-            font-size: .9rem;
+            font-size: 1rem; /* 16px minimum to prevent iOS zoom */
             font-family: var(--DF);
             color: var(--text-main);
             outline: none;
@@ -837,10 +865,15 @@
             letter-spacing: 1px;
             color: var(--black);
             margin-bottom: 8px;
+            text-decoration: none;
+            cursor: pointer;
         }
         .g-review-header i {
             color: var(--fire);
             font-size: 1.4rem;
+        }
+        .g-review-header:hover {
+            color: var(--fire);
         }
         .rating-stars {
             display: flex;
@@ -1090,6 +1123,16 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* ═══════ REDUCED MOTION ═══════ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
         /* ═══════ RESPONSIVE ═══════ */
         @media(max-width:480px) {
             .hero-content h1 { font-size: 2.6rem; }
@@ -1115,7 +1158,7 @@
 </head>
 <body>
 
-    <!-- ═══ SPLASH SCREEN ═══ -->
+    <!-- ═══ SPLASH SCREEN (shown once per session) ═══ -->
     <div id="splash">
         <div class="splash-ring"></div>
         <div class="splash-ring r2"></div>
@@ -1137,7 +1180,7 @@
         </div>
     </div>
 
-    <!-- ═══ TOP BAR – ORANGE ═══ -->
+    <!-- ═══ TOP BAR ═══ -->
     <header class="top-bar">
         <div class="top-bar-inner">
             <div class="brand">
@@ -1168,11 +1211,11 @@
 
         <!-- ─── MENU SECTION ─── -->
         <div id="section-menu" class="section-anchor">
-            <div class="cat-scroll">
-                <div class="cat-pill active" data-cat="ALL">ALL ITEMS</div>
-                <div class="cat-pill" data-cat="MAINS">🍝 MAINS</div>
-                <div class="cat-pill" data-cat="PROTEINS">🍗 PROTEINS</div>
-                <div class="cat-pill" data-cat="EXTRAS">🥗 EXTRAS</div>
+            <div class="cat-scroll" role="tablist" aria-label="Menu categories">
+                <button class="cat-pill active" data-cat="ALL" role="tab" aria-selected="true">ALL ITEMS</button>
+                <button class="cat-pill" data-cat="MAINS" role="tab" aria-selected="false">🍝 MAINS</button>
+                <button class="cat-pill" data-cat="PROTEINS" role="tab" aria-selected="false">🍗 PROTEINS</button>
+                <button class="cat-pill" data-cat="EXTRAS" role="tab" aria-selected="false">🥗 EXTRAS</button>
             </div>
             <div id="menuContent"></div>
         </div>
@@ -1181,6 +1224,7 @@
         <div id="cart-section" class="cart-section section-anchor">
             <div class="sec-title"><i class="fas fa-cart-shopping" style="color:var(--fire);"></i> Your Cart</div>
             <div id="cartContent"></div>
+            <button class="clear-cart-btn" id="clearCartBtn" onclick="clearCart()" style="display:none;">Clear Cart</button>
             <div id="cartSummary" class="order-summary" style="display:none;">
                 <div class="sum-row"><span>Subtotal</span><span id="sSub">₦0</span></div>
                 <div class="sum-row" id="dRow"><span>Delivery fee</span><span class="ft">+₦1,000</span></div>
@@ -1194,8 +1238,8 @@
 
             <div class="form-sec">
                 <h3><i class="fas fa-user-circle"></i> Personal Info</h3>
-                <div class="iw"><label>Full Name</label><input type="text" id="name" placeholder="Your name"></div>
-                <div class="iw"><label>Phone Number</label><input type="text" id="phone" placeholder="080xxxxxxxx"></div>
+                <div class="iw"><label for="name">Full Name</label><input type="text" id="name" placeholder="Your name" autocomplete="name"></div>
+                <div class="iw"><label for="phone">Phone Number</label><input type="tel" id="phone" inputmode="tel" placeholder="080xxxxxxxx" autocomplete="tel"></div>
             </div>
 
             <div class="form-sec">
@@ -1204,8 +1248,8 @@
                     <div class="ot-opt sel" id="od" onclick="selOT('Delivery')"><i class="fas fa-truck"></i><span>Delivery</span><small>+₦1,000 fee</small></div>
                     <div class="ot-opt" id="op" onclick="selOT('Pickup')"><i class="fas fa-store"></i><span>Pickup</span><small>No fee</small></div>
                 </div>
-                <div id="addrWrap" class="iw"><label>Delivery Address</label><textarea id="address" rows="2" placeholder="Street, landmark..."></textarea></div>
-                <div class="iw"><label>Special Notes</label><textarea id="notes" rows="2" placeholder="Extra spice, no onion..."></textarea></div>
+                <div id="addrWrap" class="iw"><label for="address">Delivery Address</label><textarea id="address" rows="2" placeholder="Street, landmark..."></textarea></div>
+                <div class="iw"><label for="notes">Special Notes</label><textarea id="notes" rows="2" placeholder="Extra spice, no onion..."></textarea></div>
             </div>
 
             <div class="form-sec">
@@ -1215,9 +1259,11 @@
             </div>
         </div>
 
-        <!-- ─── GOOGLE REVIEWS ─── -->
+        <!-- ─── GOOGLE REVIEWS (clickable header) ─── -->
         <div class="g-review-wrap">
-            <div class="g-review-header"><i class="fab fa-google"></i> Google Reviews</div>
+            <a class="g-review-header" href="https://www.google.com/search?client=ms-android-xiaomi-terr1-rso2&hs=EudB&sca_esv=f6888a27e4d63945&sxsrf=AKL5yDi-EdBmSBdXiMPu9D6zXBop9SMWug:1794319067609&q=patogrills+reviews&uds=AE2AFgaVWBpiYBjVSaIrxSOnrTdSwgjIJ-0OYhfc1aqa_eJrCDqdnOdeXx40nwvkuC39iO5GWqSvHhOFteWNZkxcZycFQdjxwRZurPVjAo3QB6Y-4okCxzzQBiPAB1EhoiL1jJvuQBnflQQxOv50aKxFDTidIyG7sH7VZyeI5rwHnSBhAxfj12sUmaKbCy5tVIAJ4oY6LjORL1tx7UTOqyC8Ct9P6ctS4YVWvNqEOTwspb4fWXom6YcB7b3wbdqWnmJSC4Ky8_CrNVCWUU4hmbkLgLFrRjusPgluq3nPES58zQLUCG-bHsX3_Gl0oTUgoM5zhOEauDyXBrZpOdBEJuzc0KxjnNk9BehxD45wJe5DOVdhRRCP4VTzV1ytQDVBv5gBSbCR0AyPa0bokP5cKHKnrVQS9svf7UUXZ0Ae1Suj4rpdTAS9EON5MUuxmSrLN1wHXEXllg03IZPSvGXUUrL8wlnR69tp5p5SNwMPgznQXUPMGwN-Cao&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95cxg3z6AoVOEw-Lzt6qAOJ3mmk7zEksP31Plmsa_0C943eG0q_YBl4uyxXpk1TPh7nuQjpBG_ba7EijOcY0ddXOOGW8Qb&sa=X&sqi=2&ved=2ahUKEwjR9Iy1x_2XAxVKQUEAHcnlM2AQk8gLegUItwEQAQ&ictx=1&biw=360&bih=683&dpr=2" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-google"></i> Google Reviews
+            </a>
             <div class="rating-score">
                 <div class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
                 <span style="font-weight:800;">4.9 ★</span>
@@ -1244,14 +1290,14 @@
                 <div class="rev-text">“The boy de try 😊😊<br>Plus na my destiny helper”</div>
                 <div class="rating-detail">Food: 5/5  |  Service: 5/5  |  Atmosphere: 5/5</div>
             </div>
-            <a class="g-review-btn" href="https://search.google.com/local/writereview?placeid=ChIJN6xYtU_uShARlQHxr2ANz8Q" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> ✍️ Write a review on Google</a>
+            <a class="g-review-btn" href="https://www.google.com/search?client=ms-android-xiaomi-terr1-rso2&hs=EudB&sca_esv=f6888a27e4d63945&sxsrf=AKL5yDi-EdBmSBdXiMPu9D6zXBop9SMWug:1794319067609&q=patogrills+reviews&uds=AE2AFgaVWBpiYBjVSaIrxSOnrTdSwgjIJ-0OYhfc1aqa_eJrCDqdnOdeXx40nwvkuC39iO5GWqSvHhOFteWNZkxcZycFQdjxwRZurPVjAo3QB6Y-4okCxzzQBiPAB1EhoiL1jJvuQBnflQQxOv50aKxFDTidIyG7sH7VZyeI5rwHnSBhAxfj12sUmaKbCy5tVIAJ4oY6LjORL1tx7UTOqyC8Ct9P6ctS4YVWvNqEOTwspb4fWXom6YcB7b3wbdqWnmJSC4Ky8_CrNVCWUU4hmbkLgLFrRjusPgluq3nPES58zQLUCG-bHsX3_Gl0oTUgoM5zhOEauDyXBrZpOdBEJuzc0KxjnNk9BehxD45wJe5DOVdhRRCP4VTzV1ytQDVBv5gBSbCR0AyPa0bokP5cKHKnrVQS9svf7UUXZ0Ae1Suj4rpdTAS9EON5MUuxmSrLN1wHXEXllg03IZPSvGXUUrL8wlnR69tp5p5SNwMPgznQXUPMGwN-Cao&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95cxg3z6AoVOEw-Lzt6qAOJ3mmk7zEksP31Plmsa_0C943eG0q_YBl4uyxXpk1TPh7nuQjpBG_ba7EijOcY0ddXOOGW8Qb&sa=X&sqi=2&ved=2ahUKEwjR9Iy1x_2XAxVKQUEAHcnlM2AQk8gLegUItwEQAQ&ictx=1&biw=360&bih=683&dpr=2" target="_blank" rel="noopener noreferrer"><i class="fab fa-google"></i> ✍️ Write a review on Google</a>
             <p style="font-size: .7rem; color: var(--text-muted); text-align: center; margin-top: 14px;">⭐ Your feedback fuels our fire — share your experience!</p>
         </div>
 
         <!-- ─── SOCIAL & FOOTER ─── -->
         <div class="social-sec">
-            <a href="https://www.tiktok.com/@patogrills1" target="_blank" class="soc-btn"><i class="fab fa-tiktok"></i> @patogrills</a>
-            <a href="#" class="soc-btn"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://www.tiktok.com/@patogrills1" target="_blank" class="soc-btn"><i class="fab fa-tiktok"></i> @patogrills1</a>
+            <a href="https://www.instagram.com/patogrills" target="_blank" class="soc-btn"><i class="fab fa-instagram"></i> Instagram</a>
         </div>
         <div class="foot-txt">🔥 Firewood &amp; Charcoal since 2025 · Enjoy the Thrills Of The Grills</div>
 
@@ -1279,13 +1325,31 @@
     <!-- ═══ TOAST ═══ -->
     <div class="toast" id="toast"></div>
 
-    <!-- ════════════════════════════════════════════════════════════════ -->
+    <!-- ═══ NOSCRIPT ═══ -->
+    <noscript>
+        <div style="position:fixed;inset:0;background:var(--warm-white);z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:var(--DF);">
+            <div>
+                <h2 style="font-family:var(--BF);font-size:2rem;color:var(--fire);">Patogrills</h2>
+                <p style="color:var(--text-muted);margin:12px 0;">Please enable JavaScript to browse the menu and place your order.</p>
+                <a href="https://wa.me/2348029811578" style="display:inline-block;background:#25D366;color:white;padding:12px 24px;border-radius:40px;text-decoration:none;font-weight:700;">Order via WhatsApp</a>
+            </div>
+        </div>
+    </noscript>
+
     <script>
-        // ─── SPLASH SCREEN ───
+        // ─── SPLASH SCREEN (once per session) ───
         (function initSplash() {
-            document.body.classList.add('no-scroll');
             const sp = document.getElementById('splash');
             if (!sp) return;
+
+            // Skip splash if already shown this session
+            if (sessionStorage.getItem('pg_splash_shown')) {
+                sp.remove();
+                return;
+            }
+            sessionStorage.setItem('pg_splash_shown', '1');
+
+            document.body.classList.add('no-scroll');
 
             function hideSplash() {
                 sp.classList.add('hide');
@@ -1308,7 +1372,7 @@
             { id: 3, name: "Sharp Wrap", price: 3500, desc: "Shawarma wrap, garlic sauce, veggies", cat: "MAINS", img: "shawarma.jpg" },
             { id: 4, name: "Sabi Talk Turkey", price: 6000, desc: "Jumbo turkey, smoky glaze", cat: "PROTEINS", img: "turk.jpg" },
             { id: 5, name: "Talkless Turkey", price: 4000, desc: "Small turkey, well-spiced & tender", cat: "PROTEINS", img: "trk.jpg" },
-            { id: 6, name: "Big Chicken", price: 4500, desc: "Full grilled chicken, super juicy", cat: "PROTEINS", img: "chick.jpg" },
+            { id: 6, name: "Big Chicken", price: 5000, desc: "Full grilled chicken, super juicy", cat: "PROTEINS", img: "chick.jpg" },
             { id: 7, name: "Small Chicken", price: 3000, desc: "Half chicken, flame-grilled", cat: "PROTEINS", img: "chken.jpg" },
             { id: 8, name: "Sausage", price: 500, desc: "Smoky grilled sausage", cat: "EXTRAS", img: "suss.png" },
             { id: 9, name: "Fresh Salad", price: 700, desc: "Crunchy veggie mix, house dressing", cat: "EXTRAS", img: "salad.jpg" }
@@ -1318,6 +1382,25 @@
         let cart = [],
             OT = "Delivery",
             actCat = "ALL";
+
+        // ─── CART PERSISTENCE ───
+        const CART_KEY = 'pg_cart';
+
+        function saveCart() {
+            try {
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            } catch (e) { /* ignore quota errors */ }
+        }
+
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(CART_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) cart = parsed;
+                }
+            } catch (e) { cart = []; }
+        }
 
         // ─── HELPERS ───
         const fmt = n => "₦" + n.toLocaleString();
@@ -1425,8 +1508,12 @@
 
         document.querySelectorAll('.cat-pill').forEach(p => {
             p.addEventListener('click', () => {
-                document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active'));
+                document.querySelectorAll('.cat-pill').forEach(x => {
+                    x.classList.remove('active');
+                    x.setAttribute('aria-selected', 'false');
+                });
                 p.classList.add('active');
+                p.setAttribute('aria-selected', 'true');
                 actCat = p.dataset.cat;
                 buildMenu();
             });
@@ -1438,6 +1525,7 @@
             const ex = cart.find(i => i.id === id);
             if (ex) ex.qty++;
             else cart.push({ ...it, qty: 1 });
+            saveCart();
             updBadge();
             renderCart();
             updPreview();
@@ -1449,9 +1537,20 @@
             if (idx === -1) return;
             cart[idx].qty += d;
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveCart();
             updBadge();
             renderCart();
             updPreview();
+        };
+
+        window.clearCart = () => {
+            if (!cart.length) return;
+            cart = [];
+            saveCart();
+            updBadge();
+            renderCart();
+            updPreview();
+            toast("🗑️ Cart cleared");
         };
 
         function updBadge() {
@@ -1468,12 +1567,15 @@
 
         function renderCart() {
             const el = document.getElementById("cartContent"),
-                sm = document.getElementById("cartSummary");
+                sm = document.getElementById("cartSummary"),
+                clearBtn = document.getElementById("clearCartBtn");
             if (!cart.length) {
                 el.innerHTML = `<div class="cart-empty"><i class="fas fa-cart-shopping"></i><h3>CART IS EMPTY</h3><p>Tap ORDER on any menu item to add.</p></div>`;
                 sm.style.display = "none";
+                clearBtn.style.display = "none";
                 return;
             }
+            clearBtn.style.display = "block";
             el.innerHTML = `<div class="cart-list">${cart.map(it => `
                     <div class="cart-item">
                         <img class="ci-img" src="${it.img}" onerror="this.src='https://placehold.co/100x100/fef0e6/f2622e?text=🔥'">
@@ -1527,6 +1629,10 @@
 
         document.getElementById("sendLink").addEventListener("click", e => {
             if (!cart.length) { e.preventDefault(); toast("🍽️ Add items first!"); return; }
+            const nameVal = document.getElementById("name").value.trim();
+            const phoneVal = document.getElementById("phone").value.trim();
+            if (!nameVal) { e.preventDefault(); toast("👤 Please enter your name"); return; }
+            if (!phoneVal) { e.preventDefault(); toast("📞 Please enter your phone number"); return; }
             if (OT === "Delivery" && !document.getElementById("address").value.trim()) {
                 e.preventDefault();
                 toast("📍 Enter delivery address");
@@ -1539,6 +1645,7 @@
         });
 
         // ─── INIT ───
+        loadCart();          // restore cart from localStorage
         buildMenu();
         renderCart();
         initOB();
